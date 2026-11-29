@@ -33,9 +33,8 @@ export function About() {
           </h2>
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Casa Vida nació de un grupo de personas reuniéndose en una sala.
-              Hoy seguimos creyendo lo mismo: que la fe se vive mejor en
-              comunidad, con las puertas abiertas y sin poses.
+              En Casa Vida creemos que la fe se vive mejor en comunidad, con
+              las puertas abiertas y sin poses.
             </p>
           </Reveal>
 
@@ -60,7 +59,7 @@ export function About() {
 
           <Reveal delay={0.1} className="mt-10">
             <ArchButton href="/nosotros" variant="dark">
-              Conoce nuestra historia
+              Conócenos
             </ArchButton>
           </Reveal>
         </div>

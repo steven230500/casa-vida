@@ -1,7 +1,6 @@
 import { Reveal } from '@/components/motion/reveal'
 import { SectionLabel } from '@/components/brand/section-label'
 import { ArchFrame } from '@/components/brand/arch-frame'
-import { timeline } from '@/lib/data'
 
 export function History() {
   return (
@@ -20,36 +19,22 @@ export function History() {
 
         <div className="md:col-span-7">
           <SectionLabel number="01" className="text-muted-foreground">
-            Nuestra historia
+            Quiénes somos
           </SectionLabel>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              En 2022, Dios puso en el corazón de los pastores Carlos y
-              Karina la inquietud de alcanzar personas para Cristo desde sus
-              propias esferas de influencia. Esa inquietud creció hasta
-              convertirse en Casa Vida, una plantación que comenzó a
-              caminar en julio de 2023.
+              Casa Vida es una iglesia en Cartagena con un llamado claro:
+              alcanzar personas para Cristo desde sus propias esferas de
+              influencia, como la educación, el arte, lo social, las nuevas
+              generaciones y la familia.
             </p>
           </Reveal>
-
-          <div className="mt-14 flex flex-col">
-            {timeline.map((t, i) => (
-              <Reveal key={t.year} delay={i * 0.08}>
-                <div className="relative border-l border-foreground/10 pb-10 pl-8 last:pb-0">
-                  <span className="absolute top-1.5 -left-[5px] size-2.5 rounded-full bg-foreground" />
-                  <span className="text-sm font-medium tabular-nums text-muted-foreground">
-                    {t.year}
-                  </span>
-                  <h3 className="mt-1 text-xl font-semibold tracking-[-0.01em]">
-                    {t.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    {t.text}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.15}>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Somos una familia que se reúne para adorar a Dios, crecer junta
+              en la fe y servir a la ciudad.
+            </p>
+          </Reveal>
         </div>
       </div>
     </section>

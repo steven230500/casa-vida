@@ -356,24 +356,6 @@ export const beliefs = [
   },
 ]
 
-export const timeline = [
-  {
-    year: '2022',
-    title: 'Una inquietud de Dios',
-    text: 'Dios habla a los pastores Carlos y Karina sobre la necesidad de alcanzar personas para Cristo desde sus propias esferas de influencia: la educación, el arte, lo social, las nuevas generaciones y la familia.',
-  },
-  {
-    year: '2023',
-    title: 'Comienza la plantación',
-    text: 'En julio, después de años sirviendo en su iglesia anterior, los pastores dan el paso de comenzar a caminar hacia lo que hoy es Casa Vida.',
-  },
-  {
-    year: '2026',
-    title: 'Una casa que crece',
-    text: 'Hoy seguimos caminando con el mismo corazón del comienzo: alcanzar, discipular y ver comunidades saludables que adoran.',
-  },
-]
-
 export const vision =
   'Vemos hijos de Dios que adoran al Padre, comprometidos y unidos al cuerpo de Cristo, amando y sirviendo a la comunidad, que alcanzan y discipulan a los perdidos a través del evangelio de Jesucristo, hasta ver comunidades saludables que así mismo adoren.'
 
