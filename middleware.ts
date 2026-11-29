@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { SESSION_COOKIE, verifySessionToken, type SessionPayload } from '@/lib/auth'
+import { SESSION_COOKIE, resolveSession, type SessionPayload } from '@/lib/auth'
 import { siteUrl } from '@/lib/seo'
 
 export const runtime = 'nodejs'
@@ -113,7 +113,7 @@ function noIndex(response: NextResponse) {
   return response
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl
   const host = requestHost(request)
 
@@ -142,14 +142,14 @@ export function middleware(request: NextRequest) {
       return NextResponse.redirect(`${siteUrl}${pathname}${search}`, 308)
     }
     if (!isAdminPath(pathname)) return noIndex(NextResponse.next())
-    return noIndex(adminGate(request))
+    return noIndex(await adminGate(request))
   }
 
   if (!isAdminPath(pathname)) return NextResponse.next()
   return adminGate(request)
 }
 
-function adminGate(request: NextRequest) {
+async function adminGate(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (PUBLIC_ADMIN_PATHS.includes(pathname)) {
@@ -157,14 +157,16 @@ function adminGate(request: NextRequest) {
   }
 
   const token = request.cookies.get(SESSION_COOKIE)?.value
-  const session = verifySessionToken(token)
+  const session = await resolveSession(token)
 
   if (!session) {
-    if (pathname.startsWith('/api/admin')) {
-      return withNoStore(NextResponse.json({ error: 'No autorizado' }, { status: 401 }))
-    }
-    const loginUrl = new URL('/admin/login', request.url)
-    return withNoStore(NextResponse.redirect(loginUrl))
+    const response = pathname.startsWith('/api/admin')
+      ? NextResponse.json({ error: 'No autorizado' }, { status: 401 })
+      : NextResponse.redirect(new URL('/admin/login', request.url))
+    // A cookie we just rejected (expired, or its user was deleted) is dead
+    // weight - drop it so the browser stops sending it.
+    if (token) response.cookies.delete(SESSION_COOKIE)
+    return withNoStore(response)
   }
 
   const roleCheck = checkRoleAccess(request, session)

@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual, scryptSync, randomBytes } from 'crypto'
+import { cache } from 'react'
 import { cookies } from 'next/headers'
 import { eq } from 'drizzle-orm'
 import { getDb } from '@/lib/db'
@@ -68,10 +69,54 @@ export function verifySessionToken(
   }
 }
 
-export async function getSession(): Promise<SessionPayload | null> {
-  const cookieStore = await cookies()
-  return verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value)
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/**
+ * A valid signature only proves we issued the token, not that the account
+ * still exists: deleting a user used to leave their sessions working for up
+ * to 7 days. So every admin request re-reads the user, and returns the
+ * current role/pastorName from the DB rather than what was in the token -
+ * a role change or deletion takes effect on the very next request.
+ *
+ * DB errors are deliberately not caught: an outage should surface as a 500,
+ * not silently log everyone out.
+ */
+export async function resolveSession(
+  token: string | undefined | null,
+): Promise<SessionPayload | null> {
+  const payload = verifySessionToken(token)
+  if (!payload) return null
+
+  if (payload.userId === 'env-admin') {
+    const envUser = process.env.ADMIN_USERNAME ?? ''
+    return envUser && payload.email === envUser ? payload : null
+  }
+
+  if (!UUID_RE.test(payload.userId)) return null
+
+  const [user] = await getDb()
+    .select()
+    .from(users)
+    .where(eq(users.id, payload.userId))
+    .limit(1)
+  if (!user) return null
+
+  return {
+    userId: user.id,
+    email: user.email,
+    fullName: user.fullName,
+    role: user.role,
+    pastorName: user.pastorName,
+    exp: payload.exp,
+  }
 }
+
+// cache(): the dashboard layout and page both ask for the session in the
+// same render - one DB lookup is enough.
+export const getSession = cache(async (): Promise<SessionPayload | null> => {
+  const cookieStore = await cookies()
+  return resolveSession(cookieStore.get(SESSION_COOKIE)?.value)
+})
 
 /**
  * Two ways in: the original single env-var admin (kept so the existing
