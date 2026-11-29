@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { SESSION_COOKIE, verifySessionToken, type SessionPayload } from '@/lib/auth'
+import { siteUrl } from '@/lib/seo'
 
 export const runtime = 'nodejs'
 
@@ -83,7 +84,72 @@ function withNoStore(response: NextResponse) {
   return response
 }
 
+// The admin panel lives on its own hostname so Google never sees it on the
+// public site. Search Console kept flagging /admin/login as "Excluida por
+// noindex" - correct, but noise in the report - because the public host
+// served it. Public hosts now 404 every admin route (404s age out of the
+// index; a redirect would keep Google following it to the admin host), and
+// the admin host redirects public pages back to the main site so it never
+// becomes a second copy of it. Any other host (localhost, previews) keeps
+// serving both, so local dev is unchanged.
+const PUBLIC_HOSTS = new Set(['casavidactg.com', 'www.casavidactg.com'])
+const ADMIN_HOST = 'admin.casavidactg.com'
+
+function isAdminPath(pathname: string) {
+  return (
+    pathname === '/admin' ||
+    pathname.startsWith('/admin/') ||
+    pathname === '/api/admin' ||
+    pathname.startsWith('/api/admin/')
+  )
+}
+
+function requestHost(request: NextRequest) {
+  return (request.headers.get('host') ?? '').split(':')[0].toLowerCase()
+}
+
+function noIndex(response: NextResponse) {
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
+  return response
+}
+
 export function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl
+  const host = requestHost(request)
+
+  if (PUBLIC_HOSTS.has(host) && isAdminPath(pathname)) {
+    if (pathname.startsWith('/api/')) {
+      return NextResponse.json({ error: 'No encontrado' }, { status: 404 })
+    }
+    // Rewriting to a route that doesn't exist renders the normal 404 page
+    // with a real 404 status.
+    return NextResponse.rewrite(new URL('/_not-found', request.url))
+  }
+
+  if (host === ADMIN_HOST) {
+    if (pathname === '/robots.txt') {
+      return new NextResponse('User-Agent: *\nDisallow: /\n', {
+        headers: { 'Content-Type': 'text/plain' },
+      })
+    }
+    if (pathname === '/') {
+      return noIndex(NextResponse.redirect(new URL('/admin', request.url)))
+    }
+    // Public pages go back to the main site; static files and the public
+    // APIs the admin pages call are served as-is.
+    const isPage = !pathname.startsWith('/api/') && !pathname.includes('.')
+    if (isPage && !isAdminPath(pathname)) {
+      return NextResponse.redirect(`${siteUrl}${pathname}${search}`, 308)
+    }
+    if (!isAdminPath(pathname)) return noIndex(NextResponse.next())
+    return noIndex(adminGate(request))
+  }
+
+  if (!isAdminPath(pathname)) return NextResponse.next()
+  return adminGate(request)
+}
+
+function adminGate(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (PUBLIC_ADMIN_PATHS.includes(pathname)) {
@@ -108,5 +174,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*'],
+  // Every request except Next's own build assets: the admin host has to see
+  // public paths (and robots.txt) too, not just /admin.
+  matcher: ['/((?!_next/static|_next/image).*)'],
 }
