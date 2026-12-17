@@ -1,4 +1,5 @@
 import { eq, like, asc } from 'drizzle-orm'
+import { bogotaDateISO } from '@/lib/bogota-date'
 import { getDb } from '@/lib/db'
 import {
   events as eventsTable,
@@ -25,9 +26,7 @@ export async function listEvents(): Promise<StoredEvent[]> {
 }
 
 export async function listUpcomingEvents() {
-  const today = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'America/Bogota',
-  }).format(new Date())
+  const today = bogotaDateISO()
   return (await listEvents()).filter((event) => event.date >= today)
 }
 

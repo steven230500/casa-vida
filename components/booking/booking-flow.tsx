@@ -5,16 +5,13 @@ import { CheckCircle2, Clock } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
+import { bogotaDateISO } from '@/lib/bogota-date'
 import { DatePickerCalendar } from '@/components/booking/date-picker-calendar'
 
 type Slot = { availabilityId: string; startTime: string; endTime: string }
 
-function todayISO() {
-  return new Date().toISOString().slice(0, 10)
-}
-
 export function BookingFlow() {
-  const [date, setDate] = useState(todayISO())
+  const [date, setDate] = useState(() => bogotaDateISO())
   const [slots, setSlots] = useState<Slot[]>([])
   const [loadingSlots, setLoadingSlots] = useState(false)
   const [selected, setSelected] = useState<Slot | null>(null)

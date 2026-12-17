@@ -15,15 +15,10 @@ import {
   parseISO,
 } from 'date-fns'
 import { es } from 'date-fns/locale'
+import { bogotaDateISO } from '@/lib/bogota-date'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
-
-function startOfToday() {
-  const d = new Date()
-  d.setHours(0, 0, 0, 0)
-  return d
-}
 
 export function DatePickerCalendar({
   value,
@@ -34,7 +29,7 @@ export function DatePickerCalendar({
 }) {
   const selected = parseISO(value)
   const [month, setMonth] = useState(() => startOfMonth(selected))
-  const today = startOfToday()
+  const today = parseISO(bogotaDateISO())
 
   // Always 6 full weeks (42 days) so the card is the same height every
   // month - some months lay out in 5 rows and some in 6, which was making
