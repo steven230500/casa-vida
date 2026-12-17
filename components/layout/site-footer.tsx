@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Logo } from '@/components/brand/logo'
-import { NewsletterForm } from '@/components/forms/newsletter-form'
 import { FooterServiceTimes } from '@/components/layout/footer-service-times'
 import { church, nav, socials } from '@/lib/data'
 
@@ -35,9 +34,6 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-medium tracking-[0.28em] text-background/50 uppercase">
-              Horarios
-            </h3>
             <FooterServiceTimes />
             <h3 className="mt-8 text-[11px] font-medium tracking-[0.28em] text-background/50 uppercase">
               Dónde estamos
@@ -49,14 +45,11 @@ export function SiteFooter() {
 
           <div>
             <h3 className="text-[11px] font-medium tracking-[0.28em] text-background/50 uppercase">
-              Recibe novedades
+              Conéctate
             </h3>
-            <p className="mt-4 text-sm text-background/60">
-              Suscríbete y entérate de los servicios y eventos de la semana.
-            </p>
-            <div className="mt-5">
-              <NewsletterForm />
-            </div>
+            <Link href="/enlaces" className="mt-5 inline-block text-sm underline underline-offset-4 hover:text-beige">
+              Todos los enlaces
+            </Link>
             <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
               {socials.map((s) => (
                 <li key={s.label}>

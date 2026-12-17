@@ -23,8 +23,7 @@ export function EventsExplorer({ events }: { events: ChurchEvent[] }) {
             Todavía no hay eventos agendados
           </h3>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-beige-foreground/70">
-            Estamos preparando lo que viene. Vuelve pronto o síguenos en
-            redes para enterarte apenas se abra un nuevo evento.
+            Consulta esta página o nuestras redes para conocer las novedades.
           </p>
         </div>
       </Reveal>
@@ -90,7 +89,7 @@ export function EventsExplorer({ events }: { events: ChurchEvent[] }) {
                         onClick={() => setRegistering(e)}
                         className="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
                       >
-                        Registrarme
+                        Solicitar inscripción
                       </button>
                     )}
                   </div>

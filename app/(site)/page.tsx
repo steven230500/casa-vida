@@ -11,7 +11,7 @@ import { FinalCta } from '@/components/home/final-cta'
 import type { Metadata } from 'next'
 import { marqueeWords } from '@/lib/data'
 import { churchJsonLd, siteUrl } from '@/lib/seo'
-import { listEvents, listActiveServiceTimes } from '@/lib/store'
+import { listUpcomingEvents, listActiveServiceTimes } from '@/lib/store'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [events, serviceTimes] = await Promise.all([
-    listEvents(),
+    listUpcomingEvents(),
     listActiveServiceTimes(),
   ])
 
@@ -33,7 +33,9 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(churchJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(churchJsonLd(serviceTimes)).replace(/</g, '\\u003c'),
+        }}
       />
       <Hero />
       <Marquee items={marqueeWords} theme="beige" />

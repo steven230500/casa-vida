@@ -1,22 +1,23 @@
-import { Shirt, Clock, Baby } from 'lucide-react'
+import { MapPin, Clock, Baby } from 'lucide-react'
+import { church } from '@/lib/data'
 import { Reveal, MaskedHeading } from '@/components/motion/reveal'
 import { SectionLabel } from '@/components/brand/section-label'
 
 const items = [
   {
-    icon: Shirt,
-    title: '¿Qué me pongo?',
-    text: 'Ven como estás. Aquí no hay código de vestuario — la mayoría viene en ropa casual.',
+    icon: MapPin,
+    title: '¿Dónde estamos?',
+    text: church.address,
   },
   {
     icon: Clock,
     title: '¿Cuánto dura?',
-    text: 'El servicio dura máximo dos horas, con tiempo para saludarte al final.',
+    text: 'El servicio dura máximo dos horas.',
   },
   {
     icon: Baby,
     title: '¿Y los niños?',
-    text: 'Tenemos un espacio seguro y divertido para niños de 2 a 11 años durante todo el servicio.',
+    text: 'Puedes indicarnos sus edades y hacer tus preguntas en el formulario de visita.',
   },
 ]
 
@@ -25,10 +26,10 @@ export function WhatToExpect() {
     <section className="border-t border-foreground/10 bg-background py-16 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionLabel number="01" className="text-muted-foreground">
-          Qué esperar
+          Antes de venir
         </SectionLabel>
         <h2 className="mt-6 max-w-2xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.03em]">
-          <MaskedHeading lines={['Tu primera vez', 'sin sorpresas']} />
+          <MaskedHeading lines={['Tu primera visita']} />
         </h2>
 
         <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-3">

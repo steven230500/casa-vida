@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
+import { sendRequest } from '@/components/forms/send-request'
 import { CheckCircle2 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -28,19 +28,11 @@ export function PrayerForm() {
   const anonymous = watch('anonymous')
 
   async function onSubmit(values: PrayerValues) {
-    const res = await fetch('/api/prayer', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    })
-
-    if (!res.ok) {
-      toast.error('No pudimos enviar tu petición. Intenta de nuevo.')
-      return
-    }
-
+    const payload = values.anonymous
+      ? { anonymous: true, request: values.request }
+      : values
+    if (!(await sendRequest('/api/prayer', payload))) return
     setSent(true)
-    toast.success('Recibimos tu petición. Oraremos por ti.')
     reset({ anonymous: false, name: '', email: '', request: '' })
   }
 
@@ -48,9 +40,9 @@ export function PrayerForm() {
     return (
       <div className="flex flex-col items-center gap-3 rounded-t-[2.5rem] rounded-b-2xl border border-background/15 bg-background/5 px-8 py-16 text-center">
         <CheckCircle2 className="size-8 text-beige" strokeWidth={1.5} />
-        <p className="text-lg font-semibold tracking-tight">Estamos orando</p>
+        <p className="text-lg font-semibold tracking-tight">Gracias por escribirnos</p>
         <p className="max-w-xs text-sm text-background/60">
-          Tu petición fue recibida por nuestro equipo de oración.
+          Tu petición se envió a Casa Vida.
         </p>
       </div>
     )

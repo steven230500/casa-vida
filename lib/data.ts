@@ -36,21 +36,21 @@ export const socials: Social[] = [
     label: 'Instagram',
     handle: '@casavidactg',
     href: 'https://instagram.com/casavidactg',
-    description: 'Momentos de la comunidad, anuncios y frases de la semana.',
+    description: 'Conoce Casa Vida en Instagram.',
     platform: 'instagram',
   },
   {
     label: 'YouTube',
     handle: '@casavidatv',
     href: 'https://youtube.com/@casavidatv',
-    description: 'Prédicas completas, adoración y transmisiones en vivo.',
+    description: 'Mira las prédicas de Casa Vida.',
     platform: 'youtube',
   },
   {
     label: 'Canal de WhatsApp',
     handle: 'Casa Vida',
     href: 'https://whatsapp.com/channel/0029VafmGVF2f3EMMBIqLt0n',
-    description: 'Recordatorios de servicios, oración y avisos importantes.',
+    description: 'Sigue nuestro canal de WhatsApp.',
     platform: 'whatsapp',
   },
 ]
@@ -97,53 +97,11 @@ export type ServiceTime = {
   active: boolean
 }
 
-export const serviceTimes: ServiceTime[] = [
-  {
-    day: 'Domingos',
-    time: '10:00 a.m.',
-    title: 'Servicio',
-    description:
-      'Nuestra reunión central: adoración, palabra y comunidad para toda la familia.',
-    active: true,
-  },
-  {
-    day: 'Sábados',
-    time: '5:00 p.m.',
-    title: 'Jóvenes',
-    description:
-      'Un espacio para adolescentes y jóvenes: música, charlas y amistades reales.',
-    active: true,
-  },
-]
-
-export const values = [
-  {
-    title: 'Fe viva',
-    description:
-      'Creemos en un Dios cercano que transforma la vida cotidiana, no solo los domingos.',
-    icon: 'flame',
-  },
-  {
-    title: 'Familia',
-    description:
-      'Nadie camina solo. Somos una casa con puertas abiertas para cada generación.',
-    icon: 'home',
-  },
-  {
-    title: 'Servicio',
-    description:
-      'Amamos a Cartagena con hechos: cada ministerio existe para llevar esperanza a la ciudad.',
-    icon: 'heart',
-  },
-]
-
 export type Ministry = {
   slug: string
   name: string
   short: string
   description: string
-  schedule: string
-  audience: string
   image: string
   gallery: string[]
 }
@@ -152,55 +110,45 @@ export const ministries: Ministry[] = [
   {
     slug: 'servicio-dominical',
     name: 'Servicio dominical',
-    short: 'Adoración y palabra para toda la familia.',
+    short: 'Adoración y enseñanza bíblica.',
     description:
-      'El corazón de nuestra semana. Un tiempo de adoración, enseñanza bíblica y encuentro con Dios y con otros. Llega unos minutos antes para tomar un café y conocer a alguien nuevo.',
-    schedule: 'Domingos 10:00 a.m.',
-    audience: 'Toda la familia',
+      'Los domingos nos reunimos para adorar a Dios y escuchar su palabra.',
     image: '/images/real-worship.jpg',
-    gallery: ['/images/real-hero.jpg', '/images/gallery-worship.png'],
+    gallery: ['/images/real-hero.jpg'],
   },
   {
     slug: 'jovenes',
     name: 'Jóvenes',
-    short: 'Una generación encendida por la fe.',
+    short: 'Un espacio para compartir la fe.',
     description:
-      'Adolescentes y jóvenes que quieren vivir su fe con autenticidad. Música, charlas honestas, juegos y grupos pequeños donde caben tus preguntas.',
-    schedule: 'Sábados 5:00 p.m.',
-    audience: '12 a 25 años',
+      'Si eres joven y quieres conocer a otros jóvenes de Casa Vida, escríbenos.',
     image: '/images/real-jovenes.jpg',
-    gallery: ['/images/gallery-youth.png'],
+    gallery: [],
   },
   {
     slug: 'discipulado',
     name: 'Discipulado',
-    short: 'Crece en grupos pequeños durante la semana.',
+    short: 'Aprende a seguir a Jesús.',
     description:
-      'Grupos que se reúnen en casas por toda la ciudad para estudiar la Biblia, orar y hacer vida juntos. El mejor lugar para pasar de visitante a familia.',
-    schedule: 'Entre semana · varios horarios',
-    audience: 'Adultos y jóvenes',
-    image: '/images/ministry-discipleship.png',
+      '¿Quieres crecer en tu fe? Pregúntanos cómo empezar el discipulado en Casa Vida.',
+    image: '/images/real-comunidad.jpg',
     gallery: [],
   },
   {
     slug: 'bautismos',
     name: 'Bautismos',
-    short: 'Da el paso público de tu fe.',
+    short: 'Un paso de fe.',
     description:
-      'El bautismo es una celebración de una nueva vida. Acompañamos a cada persona con una clase corta antes de dar este paso significativo.',
-    schedule: 'Varias fechas al año',
-    audience: 'Nuevos creyentes',
+      'Si estás pensando en bautizarte, escríbenos para conocer los próximos pasos.',
     image: '/images/real-bautismo-1.jpg',
     gallery: ['/images/real-bautismo-2.jpg'],
   },
   {
     slug: 'ninos',
     name: 'Niños',
-    short: 'Un lugar seguro y divertido para los más pequeños.',
+    short: 'La fe en familia.',
     description:
-      'Mientras los adultos están en el servicio, los niños viven la fe a su manera: historias, canciones, juegos y mucho cuidado por parte de un equipo capacitado.',
-    schedule: 'Domingos 10:00 a.m.',
-    audience: '2 a 11 años',
+      '¿Vienes con niños? Escríbenos para conocer las actividades y las edades a las que van dirigidas.',
     image: '/images/real-ninos.jpg',
     gallery: [],
   },
@@ -309,50 +257,19 @@ export type ChurchEvent = {
 export type TeamMember = {
   name: string
   role: string
-  bio: string
   image: string
 }
 
 export const team: TeamMember[] = [
   {
     name: 'Carlos Guardela',
-    role: 'Pastor principal',
-    bio: 'Lidera Casa Vida con una pasión por una fe cercana y sencilla.',
+    role: 'Pastor',
     image: '/images/real-pastor.jpg',
   },
   {
     name: 'Karina Torres',
     role: 'Pastora',
-    bio: 'Acompaña a las familias y lidera el ministerio de discipulado.',
     image: '/images/real-pastora.jpg',
-  },
-]
-
-export const beliefs = [
-  {
-    title: 'La Biblia',
-    content:
-      'Creemos que la Biblia es la palabra inspirada de Dios y nuestra guía para la vida y la fe.',
-  },
-  {
-    title: 'Dios',
-    content:
-      'Creemos en un solo Dios que se revela como Padre, Hijo y Espíritu Santo.',
-  },
-  {
-    title: 'Jesús',
-    content:
-      'Creemos que Jesús es el Hijo de Dios, que murió y resucitó para reconciliarnos con el Padre.',
-  },
-  {
-    title: 'La gracia',
-    content:
-      'Creemos que somos salvos por gracia, mediante la fe, y no por nuestros méritos.',
-  },
-  {
-    title: 'La iglesia',
-    content:
-      'Creemos que la iglesia es una familia enviada a amar a Dios y servir a la ciudad.',
   },
 ]
 

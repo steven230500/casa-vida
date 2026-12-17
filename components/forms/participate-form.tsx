@@ -2,44 +2,43 @@
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { toast } from 'sonner'
+import type { z } from 'zod'
+import { ministryContactSchema as schema } from '@/lib/schemas'
+import { sendRequest } from '@/components/forms/send-request'
+import { useState } from 'react'
+import type { Ministry } from '@/lib/data'
 import { CheckCircle2 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 
-const schema = z.object({
-  name: z.string().min(2, 'Cuéntanos tu nombre'),
-  email: z.string().email('Ingresa un correo válido'),
-  phone: z.string().optional(),
-  message: z.string().optional(),
-})
-
 type Values = z.infer<typeof schema>
 
-export function ParticipateForm({ ministryName }: { ministryName: string }) {
+export function ParticipateForm({ ministry }: { ministry: Ministry }) {
+  const [sent, setSent] = useState(false)
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
+    formState: { errors, isSubmitting },
   } = useForm<Values>({ resolver: zodResolver(schema) })
 
-  async function onSubmit(_values: Values) {
-    await new Promise((r) => setTimeout(r, 800))
-    toast.success('¡Recibimos tu mensaje! Te contactaremos pronto.')
+  async function onSubmit(values: Values) {
+    const ok = await sendRequest('/api/participation', {
+      ...values, kind: 'ministry', slug: ministry.slug,
+    })
+    if (!ok) return
+    setSent(true)
     reset()
   }
 
-  if (isSubmitSuccessful) {
+  if (sent) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-t-[2.5rem] rounded-b-2xl border border-foreground/10 bg-muted px-8 py-16 text-center">
         <CheckCircle2 className="size-8" strokeWidth={1.5} />
         <p className="text-lg font-semibold tracking-tight">¡Listo!</p>
         <p className="max-w-xs text-sm text-muted-foreground">
-          Tu solicitud para {ministryName.toLowerCase()} fue enviada. Muy
-          pronto alguien del equipo te escribirá.
+          Tu mensaje sobre {ministry.name} se envió a Casa Vida.
         </p>
       </div>
     )
@@ -74,12 +73,13 @@ export function ParticipateForm({ ministryName }: { ministryName: string }) {
       </div>
       <div className="grid gap-2">
         <Label htmlFor="phone">Teléfono (opcional)</Label>
-        <Input id="phone" placeholder="300 000 0000" {...register('phone')} />
+        <Input id="phone" maxLength={40} placeholder="300 000 0000" {...register('phone')} />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="message">Cuéntanos por qué quieres participar</Label>
+        <Label htmlFor="message">Tu pregunta o mensaje</Label>
         <Textarea
           id="message"
+          maxLength={3000}
           rows={4}
           placeholder="Opcional"
           {...register('message')}

@@ -7,11 +7,11 @@ export function Team() {
   return (
     <section className="border-t border-foreground/10 bg-background py-16 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionLabel number="03" className="text-muted-foreground">
+        <SectionLabel className="text-muted-foreground">
           Equipo pastoral
         </SectionLabel>
         <h2 className="mt-6 max-w-2xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.03em]">
-          <MaskedHeading lines={['Personas que', 'caminan contigo']} />
+          <MaskedHeading lines={['Nuestros pastores']} />
         </h2>
 
         <div className="mt-14 grid max-w-2xl gap-x-6 gap-y-12 sm:grid-cols-2">
@@ -27,9 +27,6 @@ export function Team() {
                 {member.name}
               </h3>
               <p className="text-sm text-muted-foreground">{member.role}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {member.bio}
-              </p>
             </Reveal>
           ))}
         </div>

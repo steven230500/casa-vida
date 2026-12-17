@@ -18,6 +18,7 @@ export function EventsPreview({
   // even when it isn't true - while there's no extra agenda, show the
   // regular weekly rhythm instead of a bare placeholder.
   if (upcoming.length === 0) {
+    if (!serviceTimes.length) return null
     return (
       <section className="border-t border-foreground/10 bg-background py-16 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -44,7 +45,6 @@ export function EventsPreview({
                   </div>
                   <div className="text-sm text-muted-foreground md:col-span-4">
                     <p>{s.time}</p>
-                    <p>{s.description}</p>
                   </div>
                 </div>
               </Reveal>

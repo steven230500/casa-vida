@@ -127,7 +127,7 @@ export function CalendarView({
               onClick={() => onRegister(selected)}
               className="mt-6 inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
             >
-              Registrarme
+              Solicitar inscripción
             </button>
           )}
         </div>

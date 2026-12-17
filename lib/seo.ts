@@ -1,14 +1,22 @@
 import type { Metadata } from 'next'
-import { church, serviceTimes } from '@/lib/data'
+import { parseFriendlyTime } from '@/lib/time-format'
+import { church, type ServiceTime } from '@/lib/data'
 
 export const siteUrl = 'https://casavidactg.com'
 
 const dayMap: Record<string, string> = {
-  Domingos: 'Sunday',
-  Sábados: 'Saturday',
+  lunes: 'Monday',
+  martes: 'Tuesday',
+  miércoles: 'Wednesday',
+  jueves: 'Thursday',
+  viernes: 'Friday',
+  sábado: 'Saturday',
+  sábados: 'Saturday',
+  domingo: 'Sunday',
+  domingos: 'Sunday',
 }
 
-export const churchJsonLd = {
+export const churchJsonLd = (serviceTimes: ServiceTime[]) => ({
   '@context': 'https://schema.org',
   '@type': 'Church',
   name: church.name,
@@ -26,25 +34,18 @@ export const churchJsonLd = {
     'https://instagram.com/casavidactg',
     'https://youtube.com/@casavidatv',
   ],
-  openingHoursSpecification: serviceTimes
-    .filter((s) => dayMap[s.day])
-    .map((s) => ({
+  openingHoursSpecification: serviceTimes.flatMap((s) => {
+    const dayOfWeek = dayMap[s.day.trim().toLowerCase()]
+    const opens = parseFriendlyTime(s.time)
+    if (!s.active || !dayOfWeek || !opens) return []
+    return [{
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: dayMap[s.day],
-      opens: to24h(s.time),
+      dayOfWeek,
+      opens,
       description: s.title,
-    })),
-}
-
-function to24h(time: string) {
-  const match = time.match(/(\d+):(\d+)\s*(a\.m\.|p\.m\.)/i)
-  if (!match) return time
-  let [, h, m, period] = match
-  let hour = parseInt(h, 10)
-  if (/p\.m\./i.test(period) && hour !== 12) hour += 12
-  if (/a\.m\./i.test(period) && hour === 12) hour = 0
-  return `${String(hour).padStart(2, '0')}:${m}`
-}
+    }]
+  }),
+})
 
 export function pageMetadata({
   title,

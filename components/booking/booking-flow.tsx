@@ -73,7 +73,7 @@ export function BookingFlow() {
         <CheckCircle2 className="size-8" strokeWidth={1.5} />
         <p className="text-lg font-semibold tracking-tight">¡Cita agendada!</p>
         <p className="max-w-xs text-sm text-muted-foreground">
-          Te enviamos la confirmación a {email}. Te esperamos el {date} a las{' '}
+          Te esperamos el {date} a las{' '}
           {selected?.startTime}.
         </p>
       </div>

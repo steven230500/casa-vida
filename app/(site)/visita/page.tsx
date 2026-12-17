@@ -5,6 +5,7 @@ import { FirstVisitForm } from '@/components/forms/first-visit-form'
 import { PrayerForm } from '@/components/forms/prayer-form'
 import { Reveal, MaskedHeading } from '@/components/motion/reveal'
 import { SectionLabel } from '@/components/brand/section-label'
+import { listActiveServiceTimes } from '@/lib/store'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
@@ -14,13 +15,17 @@ export const metadata: Metadata = pageMetadata({
   path: '/visita',
 })
 
-export default function VisitaPage() {
+export const dynamic = 'force-dynamic'
+
+export default async function VisitaPage() {
+  const times = await listActiveServiceTimes()
+  const services = times.map((s) => `${s.title} · ${s.day} ${s.time}`)
   return (
     <>
       <PageHero
         label="Visita"
         lines={['Ven como', 'estás']}
-        description="No necesitas saber nada ni vestirte de ninguna forma en particular. Solo ven — aquí hay lugar para ti."
+        description="Te esperamos en Casa Vida, en el barrio Manga de Cartagena."
       />
       <WhatToExpect />
 
@@ -34,12 +39,11 @@ export default function VisitaPage() {
           </h2>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-xl text-muted-foreground">
-              Nuestro equipo de bienvenida te estará esperando. Cuéntanos un
-              poco de ti para hacer tu llegada más fácil.
+              Si planeas visitarnos, puedes avisarnos por aquí.
             </p>
           </Reveal>
           <div className="mt-10">
-            <FirstVisitForm />
+            <FirstVisitForm services={services} />
           </div>
         </div>
       </section>
@@ -54,9 +58,7 @@ export default function VisitaPage() {
           </h2>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-xl text-background/60">
-              Nuestro equipo de oración recibe cada petición con cuidado y
-              confidencialidad. Si prefieres, puedes enviarla de forma
-              anónima.
+              Tu petición llegará al correo de Casa Vida. Puedes enviarla sin incluir tu nombre ni tu correo.
             </p>
           </Reveal>
           <div className="mt-10">

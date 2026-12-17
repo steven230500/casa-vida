@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s — Casa Vida',
   },
   description:
-    'Casa Vida es una iglesia en Cartagena, Colombia. Aquí hay lugar para ti. Servicio dominical 10:00 a.m. y jóvenes los sábados 5:00 p.m. en Manga.',
+    'Casa Vida es una iglesia en Cartagena, Colombia. Aquí hay lugar para ti. Consulta nuestros horarios y planea tu visita a Manga.',
   keywords: [
     'iglesia Cartagena',
     'Casa Vida',

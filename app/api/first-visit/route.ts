@@ -3,11 +3,6 @@ import { getResend, FROM_ADDRESS } from '@/lib/resend'
 import { firstVisitSchema } from '@/lib/schemas'
 import { church } from '@/lib/data'
 
-const serviceLabels = {
-  domingo: 'Servicio dominical · 10:00 a.m.',
-  jovenes: 'Jóvenes · sábados 5:00 p.m.',
-}
-
 export async function POST(request: Request) {
   const body = await request.json()
   const parsed = firstVisitSchema.safeParse(body)
@@ -28,7 +23,7 @@ export async function POST(request: Request) {
         `Nombre: ${name}`,
         `Correo: ${email}`,
         phone ? `Teléfono: ${phone}` : null,
-        `Viene a: ${serviceLabels[service]}`,
+        `Viene a: ${service}`,
         kids ? `Niños: ${kids}` : null,
         message ? `Mensaje: ${message}` : null,
       ]

@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata: Metadata = pageMetadata({
   title: 'Recursos',
   description:
-    'Prédicas de Casa Vida. Míralas aquí o suscríbete al canal de YouTube para verlas todas.',
+    'Prédicas de Casa Vida. Míralas aquí o suscríbete al canal de YouTube para ver más.',
   path: '/recursos',
 })
 
@@ -21,7 +21,7 @@ export default function RecursosPage() {
       <PageHero
         label="Recursos"
         lines={['Para toda', 'la semana']}
-        description="Prédicas de Casa Vida para seguir creciendo entre domingo y domingo. Para el catálogo completo, visita nuestro canal de YouTube."
+        description="Prédicas de Casa Vida para seguir creciendo entre domingo y domingo. Para ver más, visita nuestro canal de YouTube."
       />
 
       <section className="border-t border-foreground/10 bg-background py-16 md:py-20">
@@ -72,8 +72,7 @@ export default function RecursosPage() {
             ¿Quieres ver más?
           </h2>
           <p className="max-w-md text-background/70">
-            Todas nuestras prédicas, series y transmisiones en vivo están en
-            nuestro canal de YouTube.
+            Encuentra más prédicas en nuestro canal de YouTube.
           </p>
           <ArchButton href={youtubeChannel} variant="beige">
             Ver canal completo

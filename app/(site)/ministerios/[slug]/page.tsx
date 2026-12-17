@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Calendar, Users } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Reveal, MaskedHeading } from '@/components/motion/reveal'
 import { SectionLabel } from '@/components/brand/section-label'
 import { ArchFrame } from '@/components/brand/arch-frame'
@@ -49,7 +49,7 @@ export default async function MinistryDetailPage({
           <div className="md:col-span-7">
             <Reveal>
               <Link
-                href="/nosotros"
+                href="/#ministerios"
                 className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ArrowLeft className="size-4" />
@@ -81,42 +81,13 @@ export default async function MinistryDetailPage({
         </div>
       </section>
 
-      <section className="border-t border-foreground/10 bg-beige py-14 text-beige-foreground">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="grid gap-8 sm:grid-cols-2">
-            <Reveal className="flex items-start gap-4">
-              <Calendar className="mt-1 size-6 shrink-0" strokeWidth={1.5} />
-              <div>
-                <p className="text-[11px] font-medium tracking-[0.28em] uppercase opacity-60">
-                  Horario
-                </p>
-                <p className="mt-1 text-xl font-semibold tracking-tight">
-                  {ministry.schedule}
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08} className="flex items-start gap-4">
-              <Users className="mt-1 size-6 shrink-0" strokeWidth={1.5} />
-              <div>
-                <p className="text-[11px] font-medium tracking-[0.28em] uppercase opacity-60">
-                  Para quién es
-                </p>
-                <p className="mt-1 text-xl font-semibold tracking-tight">
-                  {ministry.audience}
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {ministry.gallery.length > 0 && (
         <section className="border-t border-foreground/10 bg-background py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <SectionLabel className="text-muted-foreground">
               Galería
             </SectionLabel>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 max-w-2xl">
               {ministry.gallery.map((src, i) => (
                 <Reveal key={src} delay={i * 0.1}>
                   <ArchFrame
@@ -132,7 +103,7 @@ export default async function MinistryDetailPage({
         </section>
       )}
 
-      <section className="border-t border-foreground/10 bg-background py-16 md:py-24">
+      <section className="border-t border-foreground/10 bg-beige py-16 text-beige-foreground md:py-24">
         <div className="mx-auto max-w-3xl px-5 md:px-8">
           <SectionLabel className="text-muted-foreground">
             Súmate
@@ -141,7 +112,7 @@ export default async function MinistryDetailPage({
             <MaskedHeading lines={['Quiero', 'participar']} />
           </h2>
           <div className="mt-10">
-            <ParticipateForm ministryName={ministry.name} />
+            <ParticipateForm ministry={ministry} />
           </div>
         </div>
       </section>

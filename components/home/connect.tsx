@@ -2,9 +2,9 @@ import { MessageCircle, ArrowUpRight } from 'lucide-react'
 import { Reveal, MaskedHeading } from '@/components/motion/reveal'
 import { SectionLabel } from '@/components/brand/section-label'
 import { InstagramIcon, YoutubeIcon } from '@/components/brand/social-icons'
-import { socials, type Social } from '@/lib/data'
+import { socials } from '@/lib/data'
 
-const icons: Record<Social['platform'], typeof MessageCircle> = {
+const icons = {
   instagram: InstagramIcon,
   youtube: YoutubeIcon,
   whatsapp: MessageCircle,

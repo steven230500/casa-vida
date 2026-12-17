@@ -3,14 +3,16 @@ import Image from 'next/image'
 import { Logo } from '@/components/brand/logo'
 import { LINK_ICONS } from '@/components/brand/link-icons'
 import { listActiveLinks } from '@/lib/store'
+import { pageMetadata } from '@/lib/seo'
 import { church } from '@/lib/data'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'Enlaces — Casa Vida',
+export const metadata: Metadata = pageMetadata({
+  title: 'Enlaces',
+  path: '/enlaces',
   description: `Todos los enlaces de ${church.name}, ${church.city}, en un solo lugar.`,
-}
+})
 
 function isExternal(url: string) {
   return !url.startsWith('mailto:') && !url.startsWith('tel:')

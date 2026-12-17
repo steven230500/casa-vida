@@ -1,15 +1,13 @@
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/brand/page-hero'
-import { History } from '@/components/about/history'
 import { Vision } from '@/components/about/vision'
-import { Beliefs } from '@/components/about/beliefs'
 import { Team } from '@/components/about/team'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Nosotros',
   description:
-    'Conoce Casa Vida, nuestra visión, en qué creemos y el equipo pastoral que lidera nuestra comunidad en Cartagena.',
+    'Conoce la misión, la visión y el equipo pastoral de Casa Vida en Cartagena.',
   path: '/nosotros',
 })
 
@@ -18,12 +16,10 @@ export default function NosotrosPage() {
     <>
       <PageHero
         label="Nosotros"
-        lines={['No somos un edificio.', 'Somos una familia.']}
-        description="Una iglesia en el corazón de Cartagena que existe para alcanzar personas para Cristo desde cada esfera de la vida."
+        lines={['Somos', 'Casa Vida']}
+        description="Somos una iglesia en Cartagena. Queremos ser y hacer discípulos de Jesús."
       />
-      <History />
       <Vision />
-      <Beliefs />
       <Team />
     </>
   )

@@ -7,7 +7,7 @@ import { ministries } from '@/lib/data'
 
 export function MinistriesGrid() {
   return (
-    <section className="relative bg-foreground py-16 text-background md:py-28">
+    <section id="ministerios" className="relative bg-foreground py-16 text-background md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -20,8 +20,7 @@ export function MinistriesGrid() {
           </div>
           <Reveal>
             <p className="max-w-sm text-background/60">
-              Cada semana la vida de Casa Vida sucede en estos espacios. Encuentra
-              dónde encajas.
+              Conoce los ministerios de Casa Vida y cómo puedes participar.
             </p>
           </Reveal>
         </div>

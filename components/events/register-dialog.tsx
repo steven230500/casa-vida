@@ -2,7 +2,9 @@
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import type { z } from 'zod'
+import { eventContactSchema as schema } from '@/lib/schemas'
+import { sendRequest } from '@/components/forms/send-request'
 import { toast } from 'sonner'
 import {
   Dialog,
@@ -14,12 +16,6 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { formatDate, type ChurchEvent } from '@/lib/data'
-
-const schema = z.object({
-  name: z.string().min(2, 'Cuéntanos tu nombre'),
-  email: z.string().email('Ingresa un correo válido'),
-  guests: z.string().optional(),
-})
 
 type Values = z.infer<typeof schema>
 
@@ -39,9 +35,12 @@ export function RegisterDialog({
     formState: { errors, isSubmitting },
   } = useForm<Values>({ resolver: zodResolver(schema) })
 
-  async function onSubmit(_values: Values) {
-    await new Promise((r) => setTimeout(r, 800))
-    toast.success(`¡Listo! Te esperamos en "${event.title}".`)
+  async function onSubmit(values: Values) {
+    const ok = await sendRequest('/api/participation', {
+      ...values, kind: 'event', slug: event.slug,
+    })
+    if (!ok) return
+    toast.success('Solicitud enviada. Tu cupo aún no está confirmado.')
     reset()
     onOpenChange(false)
   }
@@ -77,14 +76,17 @@ export function RegisterDialog({
           </div>
           <div className="grid gap-2">
             <Label htmlFor="reg-guests">Acompañantes (opcional)</Label>
-            <Input id="reg-guests" placeholder="0" {...register('guests')} />
+            <Input id="reg-guests" inputMode="numeric" placeholder="0" {...register('guests')} />
+            {errors.guests && (
+              <p className="text-xs text-destructive">{errors.guests.message}</p>
+            )}
           </div>
           <button
             type="submit"
             disabled={isSubmitting}
             className="mt-2 inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90 disabled:opacity-60"
           >
-            {isSubmitting ? 'Enviando…' : 'Confirmar registro'}
+            {isSubmitting ? 'Enviando…' : 'Solicitar inscripción'}
           </button>
         </form>
       </DialogContent>

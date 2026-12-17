@@ -98,7 +98,7 @@ export function AvailabilityManager({
         </div>
         <div className="grid gap-2">
           <Label htmlFor="av-day">Día</Label>
-          <Select items={days} value={dayOfWeek} onValueChange={setDayOfWeek}>
+          <Select items={days} value={dayOfWeek} onValueChange={(value) => value !== null && setDayOfWeek(value)}>
             <SelectTrigger id="av-day" className="w-full">
               <SelectValue />
             </SelectTrigger>

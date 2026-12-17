@@ -24,7 +24,7 @@ export function FinalCta() {
           <LogoMark className="size-12 text-beige" />
         </Reveal>
         <h2 className="mt-8 text-[clamp(2.5rem,8vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.04em]">
-          <MaskedHeading lines={['Te esperamos', 'este domingo']} />
+          <MaskedHeading lines={['Te esperamos', 'en Casa Vida']} />
         </h2>
         <Reveal delay={0.15}>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-background/70">

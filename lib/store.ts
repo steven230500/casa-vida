@@ -5,7 +5,6 @@ import {
   serviceTimes as serviceTimesTable,
   links as linksTable,
 } from '@/lib/db/schema'
-import { serviceTimes as seedServiceTimes } from '@/lib/data'
 import type { ChurchEvent, ServiceTime, Link } from '@/lib/data'
 
 export type StoredEvent = ChurchEvent & { id: string }
@@ -19,21 +18,17 @@ function slugify(title: string) {
     .replace(/(^-|-$)/g, '')
 }
 
-// Uses onConflictDoNothing (keyed on the unique day column) instead of a
-// check-then-insert, so concurrent cold-start requests can't race and double-seed.
-// Events have no placeholder data to seed - real ones only come from admin.
-async function ensureServiceTimesSeeded() {
-  const db = getDb()
-  await db
-    .insert(serviceTimesTable)
-    .values(seedServiceTimes.map((s, i) => ({ ...s, order: i })))
-    .onConflictDoNothing()
-}
-
 export async function listEvents(): Promise<StoredEvent[]> {
   const db = getDb()
   const rows = await db.select().from(eventsTable)
   return rows.sort((a, b) => a.date.localeCompare(b.date))
+}
+
+export async function listUpcomingEvents() {
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Bogota',
+  }).format(new Date())
+  return (await listEvents()).filter((event) => event.date >= today)
 }
 
 export async function createEvent(
@@ -86,7 +81,6 @@ export async function deleteEvent(id: string): Promise<boolean> {
 
 // For admin - includes hidden (inactive) rows, so they can be toggled back on.
 export async function listServiceTimes(): Promise<ServiceTime[]> {
-  await ensureServiceTimesSeeded()
   const db = getDb()
   return db.select().from(serviceTimesTable).orderBy(asc(serviceTimesTable.order))
 }
@@ -94,17 +88,26 @@ export async function listServiceTimes(): Promise<ServiceTime[]> {
 // For the public site - only what staff has marked visible.
 export async function listActiveServiceTimes(): Promise<ServiceTime[]> {
   const all = await listServiceTimes()
-  return all.filter((t) => t.active)
+  // Keep staff edits visible without publishing the original demo descriptions.
+  const templates = new Set([
+    'Nuestra reunión central: adoración, palabra y comunidad para toda la familia.',
+    'Un espacio para adolescentes y jóvenes: música, charlas y amistades reales.',
+  ])
+  return all
+    .filter((t) => t.active)
+    .map((t) => templates.has(t.description) ? { ...t, description: '' } : t)
 }
 
 export async function replaceServiceTimes(
   times: ServiceTime[],
 ): Promise<ServiceTime[]> {
   const db = getDb()
-  await db.delete(serviceTimesTable)
-  await db
-    .insert(serviceTimesTable)
-    .values(times.map((t, i) => ({ ...t, order: i })))
+  await db.transaction(async (tx) => {
+    await tx.delete(serviceTimesTable)
+    if (times.length) {
+      await tx.insert(serviceTimesTable).values(times.map((t, i) => ({ ...t, order: i })))
+    }
+  })
   return times
 }
 

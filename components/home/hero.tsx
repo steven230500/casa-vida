@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ArchButton } from '@/components/motion/magnetic'
 import { ArchFrame } from '@/components/brand/arch-frame'
 import { LogoMark } from '@/components/brand/logo'
-import { church } from '@/lib/data'
+import { church, youtubeChannel } from '@/lib/data'
 
 export function Hero() {
   const reduce = useReducedMotion()
@@ -61,10 +61,10 @@ export function Hero() {
               Planea tu visita
             </ArchButton>
             <ArchButton
-              href="https://youtube.com/@casavidatv"
+              href={youtubeChannel}
               variant="outline"
             >
-              Ver en vivo
+              Ver en YouTube
             </ArchButton>
           </motion.div>
         </div>

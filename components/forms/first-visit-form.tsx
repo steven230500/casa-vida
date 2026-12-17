@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
+import { sendRequest } from '@/components/forms/send-request'
 import { CheckCircle2 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -17,7 +17,8 @@ import {
 } from '@/components/ui/select'
 import { firstVisitSchema, type FirstVisitValues } from '@/lib/schemas'
 
-export function FirstVisitForm() {
+export function FirstVisitForm({ services }: { services: string[] }) {
+  const options = [...services, 'Por definir'].map((label) => ({ value: label, label }))
   const [sent, setSent] = useState(false)
   const {
     register,
@@ -27,24 +28,13 @@ export function FirstVisitForm() {
     formState: { errors, isSubmitting },
   } = useForm<FirstVisitValues>({
     resolver: zodResolver(firstVisitSchema),
-    defaultValues: { service: 'domingo' },
+    defaultValues: { service: options[0].value },
   })
 
   async function onSubmit(values: FirstVisitValues) {
-    const res = await fetch('/api/first-visit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    })
-
-    if (!res.ok) {
-      toast.error('No pudimos enviar tu solicitud. Intenta de nuevo.')
-      return
-    }
-
+    if (!(await sendRequest('/api/first-visit', values))) return
     setSent(true)
-    toast.success('¡Nos vemos pronto! Te escribiremos para confirmar.')
-    reset({ service: 'domingo' })
+    reset({ service: options[0].value })
   }
 
   if (sent) {
@@ -53,8 +43,7 @@ export function FirstVisitForm() {
         <CheckCircle2 className="size-8" strokeWidth={1.5} />
         <p className="text-lg font-semibold tracking-tight">¡Te esperamos!</p>
         <p className="max-w-xs text-sm text-muted-foreground">
-          Recibimos tus datos. Nuestro equipo de bienvenida se pondrá en
-          contacto contigo.
+          Tu mensaje se envió a Casa Vida.
         </p>
       </div>
     )
@@ -94,16 +83,13 @@ export function FirstVisitForm() {
           <Input id="visit-phone" placeholder="300 000 0000" {...register('phone')} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="visit-service">¿A cuál vienes?</Label>
+          <Label htmlFor="visit-service">¿A qué reunión vienes?</Label>
           <Controller
             control={control}
             name="service"
             render={({ field }) => (
               <Select
-                items={[
-                  { value: 'domingo', label: 'Servicio dominical · 10:00 a.m.' },
-                  { value: 'jovenes', label: 'Jóvenes · sábados 5:00 p.m.' },
-                ]}
+                items={options}
                 value={field.value}
                 onValueChange={field.onChange}
               >
@@ -111,8 +97,9 @@ export function FirstVisitForm() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="domingo">Servicio dominical · 10:00 a.m.</SelectItem>
-                  <SelectItem value="jovenes">Jóvenes · sábados 5:00 p.m.</SelectItem>
+                  {options.map(({ value, label }) => (
+                    <SelectItem key={value} value={value}>{label}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             )}
